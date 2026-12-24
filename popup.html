@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lite Dark</title>
+<style>
+  body { width: 320px; margin: 0; font-family: system-ui, sans-serif; background: #181a1b; color: #e8e6e3; padding: 12px; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  #site { font-size: 13px; word-break: break-all; margin-bottom: 8px; }
+  #status { font-size: 13px; margin-bottom: 12px; }
+  button { background: #2b6cb0; color: #fff; border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; font-size: 13px; }
+  button.secondary { background: #454a4d; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 6px; margin-bottom: 10px; }
+  input { flex: 1; background: #22252a; color: #e8e6e3; border: 1px solid #454a4d; border-radius: 6px; padding: 7px; font-size: 13px; min-width: 0; }
+  h2 { font-size: 13px; margin: 12px 0 6px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px solid #2c2f31; font-size: 13px; }
+  li .x { background: none; color: #ff8a80; padding: 2px 6px; }
+  #empty { font-size: 12px; color: #9aa0a6; }
+  .hint { font-size: 11px; color: #9aa0a6; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Lite Dark</h1>
+<div id="site">…</div>
+<div id="status"></div>
+<div class="row">
+  <button id="toggle">Alternar modo oscuro</button>
+  <button id="blacklistBtn" class="secondary">Añadir a lista negra</button>
+</div>
+<div class="row">
+  <input id="newHost" type="text" placeholder="ej.: ejemplo.com" aria-label="Dominio a añadir">
+  <button id="addBtn">Añadir</button>
+</div>
+<h2>Lista negra</h2>
+<ul id="list"></ul>
+<div id="empty">Ningún sitio excluido.</div>
+<p class="hint">Un dominio excluye también sus subdominios (ej.: <code>ejemplo.com</code> excluye <code>sub.ejemplo.com</code>). Activar un subdominio crea una excepción solo para ese host exacto.</p>
+<script src="popup.js"></script>
+</body>
+</html>
